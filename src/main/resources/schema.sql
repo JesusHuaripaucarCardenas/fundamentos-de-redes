@@ -7,3 +7,6 @@ CREATE TABLE IF NOT EXISTS personas (
 
 INSERT INTO personas (nombre, apellido, email)
 VALUES ('Ramon', 'Garcia', 'ramon.garcia@email.com');
+
+INSERT INTO personas (nombre, apellido, email)
+VALUES ('Jesus', 'Huaripaucar', 'jesus.huaripaucar@email.com');
