@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jesus-huaripaucar-deployment
+  namespace: jesushuaripaucar-api-ns
+  labels:
+    app: jesus-huaripaucar-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: jesus-huaripaucar-api
+  template:
+    metadata:
+      labels:
+        app: jesus-huaripaucar-api
+    spec:
+      containers:
+        - name: jesus-huaripaucar-container
+          image: jesushuaripaucarcardenas/jesus-huaripaucar-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8085
+          env:
+            - name: APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_ENV
+                  name: jesus-huaripaucar-config
+            - name: APP_VERSION
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_VERSION
+                  name: jesus-huaripaucar-config
+            - name: APP_PORT
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_PORT
+                  name: jesus-huaripaucar-config
+            - name: SECRET_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: jesus-huaripaucar-secret
+            - name: SECRET_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: jesus-huaripaucar-secret
